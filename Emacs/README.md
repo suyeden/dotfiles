@@ -4,8 +4,8 @@
 
 - Emacs (31.1+)
 - git
+- Bun
 - Node.js
-- npm
 - gcc
 - bash
 - diff
@@ -15,17 +15,12 @@
 
 ``` bash
 # HTML / CSS / JSON
-npm i -g --allow-scripts=core-js vscode-langservers-extracted
+bun add -g vscode-langservers-extracted
 
 # TypeScript / JavaScript
-npm i -g typescript-language-server
+bun add -g typescript-language-server
 # Run this in each project
-npm i -D typescript@6 prettier eslint
-
-# Vue.js
-npm i -g @vue/language-server@2.2.0
-# Run this in each project
-npm i -D eslint-plugin-vue @vue/eslint-config-typescript
+bun add -d typescript@6 prettier eslint
 
 # SQL
 pip install sqlparse --break-system-packages

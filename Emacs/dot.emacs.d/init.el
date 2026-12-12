@@ -112,15 +112,6 @@
         '(:semanticTokensProvider
           :documentHighlightProvider)))
 
-;; Vue.js
-(use-package web-mode
-  :mode ("\\.vue\\'" . web-mode)
-  :hook (web-mode . eglot-ensure)
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '(web-mode . config-vue-ls-contact))))
-
 ;; Markdown
 (use-package markdown-mode
   :mode ("\\.md\\'" . gfm-mode))
@@ -133,8 +124,7 @@
 (use-package apheleia
   :config
   (apheleia-global-mode +1)
-  (setf (alist-get 'web-mode apheleia-mode-alist) 'prettier
-        (alist-get 'sql-mode apheleia-mode-alist) 'sqlformat))
+  (setf (alist-get 'sql-mode apheleia-mode-alist) 'sqlformat))
 
 ;; HTTP REST client
 (use-package restclient
@@ -274,16 +264,6 @@
   (when (ignore-errors (org-capture-goto-last-stored) t)
     (kill-buffer (current-buffer)))
   (message ""))
-
-(defun config-vue-ls-contact (_interactive)
-  "Build the contact for `vue-language-server' with an absolute tsdk path."
-  (let* ((root (if (project-current)
-                   (project-root (project-current))
-                 default-directory))
-         (tsdk (expand-file-name "node_modules/typescript/lib" root)))
-    (list "vue-language-server" "--stdio"
-          :initializationOptions
-          (list :typescript (list :tsdk tsdk)))))
 
 ;;; キーバインド
 
