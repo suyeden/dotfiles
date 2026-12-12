@@ -101,7 +101,8 @@
 
 ;; LSP
 (use-package eglot
-  :hook ((typescript-ts-mode . eglot-ensure)
+  :hook ((python-ts-mode . eglot-ensure)
+         (typescript-ts-mode . eglot-ensure)
          (tsx-ts-mode . eglot-ensure)
          (js-ts-mode . eglot-ensure)
          (html-ts-mode . eglot-ensure)
@@ -110,7 +111,10 @@
   :config
   (setq eglot-ignored-server-capabilities
         '(:semanticTokensProvider
-          :documentHighlightProvider)))
+          :documentHighlightProvider))
+  (add-to-list 'eglot-server-programs
+               '((python-mode python-ts-mode)
+                 "pyright-langserver" "--stdio")))
 
 ;; Markdown
 (use-package markdown-mode
@@ -124,7 +128,8 @@
 (use-package apheleia
   :config
   (apheleia-global-mode +1)
-  (setf (alist-get 'sql-mode apheleia-mode-alist) 'sqlformat))
+  (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(ruff-isort ruff)
+        (alist-get 'sql-mode apheleia-mode-alist) 'sqlformat))
 
 ;; HTTP REST client
 (use-package restclient
@@ -134,7 +139,8 @@
 
 ;; Tree-sitter
 (setq treesit-language-source-alist
-      '((typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
+      '((python "https://github.com/tree-sitter/tree-sitter-python")
+        (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
         (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
         (javascript "https://github.com/tree-sitter/tree-sitter-javascript")
         (html "https://github.com/tree-sitter/tree-sitter-html")
@@ -142,6 +148,9 @@
         (json "https://github.com/tree-sitter/tree-sitter-json"))
       treesit-auto-install-grammar 'always
       treesit-font-lock-level 4)
+
+;; Python
+(add-to-list 'auto-mode-alist '("\\.py\\'" . python-ts-mode))
 
 ;; TypeScript / JavaScript
 (add-to-list 'auto-mode-alist '("\\.ts\\'" . typescript-ts-mode))

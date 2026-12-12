@@ -9,11 +9,16 @@
 - gcc
 - bash
 - diff
+- Python
 - pip
 
 ## Setup (Common)
 
 ``` bash
+# Python
+bun add -g pyright
+pip install ruff --break-system-packages
+
 # HTML / CSS / JSON
 bun add -g vscode-langservers-extracted
 
