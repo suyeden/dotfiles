@@ -314,7 +314,7 @@
 (setq org-capture-templates
       `(("n" "Note" entry
          (file ,(expand-file-name "notes.org" org-directory))
-         "* %^{Title} :tech:%^g:\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n{事象}%?\n\n** Context\n\n{背景}\n\n** Solution\n\n{手順}\n\n#+begin_src {LANG}\n\n#+end_src\n\n** Comments\n\n{補足}\n\n"
+         "* %^{Title} :tech:%^g:\n:PROPERTIES:\n:CREATED: %U\n:END:\n\n** Context\n\n{背景}%?\n\n** Solution\n\n{手順}\n\n#+begin_src {LANG}\n\n#+end_src\n\n** Comments\n\n{補足}\n\n"
          :empty-lines 1 :kill-buffer 1)
 
         ("N" "Check Notes" plain
